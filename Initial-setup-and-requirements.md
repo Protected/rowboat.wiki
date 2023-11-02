@@ -20,4 +20,10 @@ npm audit fix
 
 npm audit fix will attempt to correct any issues with second degree dependencies (outside our control).
 
-If everything goes well, you should now be ready to [[set up your config file|Config files and parameters]].
+If everything goes well, you should be able to run Rowboat in the foreground:
+
+```
+node . --help
+```
+
+You're now ready to [[set up your config file|Config files and parameters]].
