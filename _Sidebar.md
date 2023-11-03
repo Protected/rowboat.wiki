@@ -1,4 +1,4 @@
-[[Quick start]]
+[[Quick start]]  
 [[Architecture and concepts]]  
 [[Initial setup and requirements]]  
 [[Config files and parameters]]  
