@@ -46,3 +46,61 @@ In the example above, one could create **discord.env.yaml**:
 token: "..."
 server: "..."
 ```
+
+## Adding a new environment
+
+Add a new environment to your config file to make Rowboat connect to an additional service. The easiest way to do this is via command line. Start by checking which types are available:
+
+```
+node . --environmentTypes
+```
+
+If you want to learn more about an environment type, append it to the previous command. For example:
+
+```
+node . --environmentTypes Discord
+```
+
+Once you're ready to add the new environment, use --addEnvironment . You might also want to add comments that explain what they do to the config file:
+
+```
+node . --addEnvironment MyDiscord Discord --addEnvironmentComments MyDiscord
+```
+
+You can check if your environment is being loaded properly using:
+
+```
+node . --environments
+```
+
+Finish by filling in the configuration file. 
+
+## Adding a new behavior
+
+Add a new behavior to your config file to make Rowboat do something new. Adding behaviors is very similar to adding environments (see above). To get a list of available behaviors:
+
+```
+node . --behaviorTypes
+```
+
+To learn more about a behavior type, append it to the command, such as in:
+
+```
+node . --behaviorTypes Google
+```
+
+Many behaviors may have dependencies - they require other behaviors or environments of certain types to be present in your application. Using the command above, you can see which parameters reference behaviors or environments and which types they must have. These references are always by instance **name**.
+
+Once you're satisfied that you want to add your behavior, go ahead and use the equivalent of the command you used for the environment:
+
+```
+node . --addBehavior Google --addBehaviorComments Google
+```
+
+Because the Google behavior only supports a single instance, there's no need to specify the name and type separately; the name will default to the same as the type, "Google".
+
+Check if your behavior is loading properly by using:
+
+```
+node . --behaviors
+```
