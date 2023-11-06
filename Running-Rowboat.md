@@ -10,7 +10,7 @@ Uncaught errors and exceptions will always be sent to the terminal.
 
 Use CTRL+C once and wait a few seconds for Rowboat to shut down.
 
-== Running in the background ==
+## Running in the background
 
 On Linux, you can run Rowboat in the background using:
 
@@ -28,7 +28,7 @@ This assumes **GNU screen** is present in the system; if not, you may need to in
 
 On Windows, there is no built in method for running Rowboat in the background.
 
-== Running with a custom configuration file ==
+## Running with a custom configuration file
 
 You can specify a replacement name for `config.yaml` when running Rowboat. The replacement file should be in the `config` folder and its contents will replace those of `config.yaml` during startup. This allows quickly swapping between multiple setups.
 
