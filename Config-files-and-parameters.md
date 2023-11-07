@@ -104,3 +104,5 @@ Check if your behavior is loading properly by using:
 ```
 node . --behaviors
 ```
+
+If there are required parameters, don't forget to fill them into the configuration file.
