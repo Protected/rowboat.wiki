@@ -7,11 +7,11 @@ paths:
   data: data/
 environments:
   #Environment declaration mapping each instance name to a map of options. 
-  Discord:
+  MyDiscord:
     type: Discord
 behaviorCommon:
   #Common options that will be replicated to every loaded behavior.
-  {}
+  Discord: MyDiscord
 behaviors:
   #Behavior declaration consisting in a list of behaviors in load order.
   - Users
