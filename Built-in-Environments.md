@@ -8,7 +8,7 @@ For full details on parameters use the command line argument:
 node . --environmentTypes [NAME]
 ```
 
-== Discord ==
+## Discord
 
 Discord Environments are virtual environments that manage the interaction between Rowboat and a Discord server (also known as Guild).
 
