@@ -10,7 +10,7 @@ node . --environmentTypes [NAME]
 
 ## Discord
 
-Discord Environments are virtual environments that manage the interaction between Rowboat and a Discord server (also known as Guild).
+Discord Environments are virtual environments that manage the interaction between Rowboat and a Discord server (also known as Guild). They use the discord.js SDK.
 
 Features include:
 
@@ -30,5 +30,24 @@ Some important parameters are:
 
 - **privatemessages**: Set to "true" if you want the environment to receive events for DMs. To prevent duplicate behavior, only one of your Discord Environment instances should have privatemessages set to true.
 
-== IRC ==
+## IRC
 
+Each IRC Environment instance will maintain a connection to an IRC server. They make use of the matrix-org-irc package, maintained by the matrix project.
+
+Features include:
+
+- **Tracking visible people**: This environment keeps an internal list of visible users and their modes and attributes.
+
+- **mIRC-style formatting codes**: Capable of converting to and from formatting codes of the type [described here](https://modern.ircdocs.horse/formatting.html).
+
+- **Nickserv support**: EnvIRC can identify with Nickserv or attempt to retake its nickname back when it's in use.
+
+Some important parameters are:
+
+- **serverhost** and **port**: Where to connect to.
+
+- **nickname**: The desired nickname for Rowboat.
+
+- **channels**: A list of channels to join.
+
+- **nickservnick** and **nickpass**: Used for identifying with Nickserv or equivalent.
