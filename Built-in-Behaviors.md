@@ -76,6 +76,14 @@ A system for registering callbacks for text chat-based commands. It has a built-
 
 ## VRChat API integrations
 
+### VRChat
+
+### VRChatGroups
+
+### VRChatFavorites
+
+### VRChatPhotos
+
 ## Retired Behaviors
 
 The following Behaviors used to exist in previous versions of Rowboat, but are currently retired or pending reimplementation:
