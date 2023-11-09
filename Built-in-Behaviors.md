@@ -18,7 +18,7 @@ An internal user account system for Rowboat capable of associating each account 
 
 A system for registering callbacks for text chat-based commands. It has a built-in help system and alias support, and integrates with **Users** for permission-locking commands and providing account information to callbacks.
 
-## Miscellaneous behaviors
+## Miscellaneous Behaviors
 
 ### Activity
 
@@ -44,7 +44,7 @@ Implements a game that allows users to input dictionary entries and then randoml
 
 A `Commands` extension that lets users dynamically create custom chat commands for other others. Custom commands support randomized custom replies, argument substitution and statistics tracking (useful for polling).
 
-### EventLogger
+### [[EventLogger 📄|EventLogger Behavior]]
 
 Behavior for logging events that functions separately from the internal Logger. By default provides logging for Joins, Parts and Messages, but other Behaviors can use it for logging additional event types. [[Commands|Commands Behavior]] can use it for logging command usage as well.
 
