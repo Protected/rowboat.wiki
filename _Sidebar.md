@@ -7,7 +7,7 @@
 [[Built-in Environments]]  
 [[Built-in Behaviors]]
 
-Extending Rowboat
+**Extending Rowboat**
 - [[Environment creation]]
    > [[Parameters|Environment creation#Parameters]]  
    > [[Shared modules|Environment creation#Shared modules]]  
