@@ -113,7 +113,71 @@ Keep in mind that startup will fail if `initialize` returns `false`.
 
 ## Events
 
+**NOTE**: Standard event callback signatures are pending refactoring.
+
+The main purpose of your Environment is to emit events for Behaviors to listen to. Whenever applicable, you should emit the following standardized events using `this.emit('name', arguments...)`:
+
+- `('error', error)` - An error has occured. The argument is the error message.
+- `('connected', env)` - The environment has connected successfully and is now ready to be used. The **env** argument is the environment instance.
+- `('disconnected', env)` - The environment has been disconnected and is no longer usable. The argument is the environment instance.                                 
+- `('message', env, type, message, authorid, channelid, messageObject)` - A message was received or seen. **type** can be an environment-specific message type, but "regular" and "private" are expected. **messageObject** is an environment-specific object to be delivered to the listener.
+- `('messageSent', env, type, targetid, message)` - A message was just sent by this Environment's user account. **targetid** can be a public or private channel.
+- `('join', env, userid, channelid, info)` - A user has become visible (has arrived) in the context of the given channel. **info** is an environment-specific map.
+- `('part', env, userid, channelid, info)` - A user is no longer visible (has departed). **info** is an environment-specific map.
+- `('gotRole', env, userid, roleid, channelid, ischange)` - A user has obtained a role. channelid can be null.
+- `('lostRole', env, userid, roleid, channelid, ischange)` - A user has lost a role within the current session. channelid can be null.
+
+You can also emit any amount of Environment-specific events.
+
 ## Methods to override
 
-## Cleanup handlers
+From the example at the top, you should override the methods to the base class with their proper implementations:
 
+- `connect()` - Establish a connection or session in the remote service. Emit the `connect` event.
+- `disconnect()` - End a connection or session in the remote service. Emit the `disconnect` event.
+- `msg(targetid, msg, options)` - Deliver a message to the target User or Channel ID. Emit the `messageSent` event. The **options** object is environment-specific and optional.
+- `notice(targetid, msg, options)` - Deliver a notification to the target User or Channel ID. If not supported by the remote service, this should do the same thing as `msg`.
+- `idToDisplayName(id)` - Obtain a human-friendly display name for the given user ID.
+- `displayNameToId(displayName)` - Attempt to obtain a likely ID for the given user display name. Used when humans interacting with the platform are trying to reference a user by name.
+- `idToMention(id)` - Generate a mention for the usaer with the given ID. If the remote service doesn't support mentions, return the display name.
+- `idIsSecured(id)` - Return true if the given user ID is connected to the remote service over a secure channel.
+- `idIsAuthenticated(id)` - Return true if the given user ID has been authenticated with the remote service.
+- `listUserIds(channel)` - Return a list of all user IDs known to be subscribed with a channel.
+- `listUserRoles(id, channel)` - Return a list of every role a user has, optionally in the context of a channel.
+- `channelIdToDisplayName(channelid)` - Returns a display name for the channel with the given ID.
+- `channelIdToType(channelid)` - Returns the Rowboat type of the channel with the given ID. Same as the `message` event.
+- `roleIdToDisplayName(roleid)` - Returns a display name for the role with the given ID.
+- `displayNameToRoleId(displayName)` - Attempts to return an identifier for a role with the given display name.
+- `normalizeFormatting(text)` - Converts formatting in a message specific to the remote service to Rowboat formatting. Normalized formatting is Markdown-friendly: `*italics*` (soft emphasis), `**bold**` (strong emphasis) and `__underlined__`. 
+- `applyFormatting(text)` - Converts Rowboat formatting in a message to formatting specific to the remote service.
+
+These methods will be used by Behaviors to interact with the remote service in a cross-Environment friendly manner.
+
+You can implement additional, Environment-specific methods that will be used by Behaviors designed specifically for your Environment type (or to provide optional functionality). 
+
+## Shutdown and Cleanup handlers
+
+You can register one or more cleanup or shutdown handlers with the Core to be executed when the process ends. Keep in mind `disconnect()` is **not** executed automatically, so if any cleanup is necessary, it should be replicated in a cleanup handler.
+
+Much like Shared Modules, to register cleanup and shutdown handlers you must override `initialize(opt)`.
+
+```js
+    initialize(opt) {
+        if (!super.initialize(opt)) return false;
+
+        opt.pushShutdownHandler((next) => {
+            ...
+            next();
+        });
+
+        opt.pushCleanupHandler(() => {
+            ...
+        });
+
+        return true;
+    }
+```
+
+**Shutdown** handlers run when the process receives a `SIGINT` (interruption) signal and are used for graceful interrupt handling. The first registered handler runs immediately, and should call `next()` to proceed with the shutdown. You can use promises in a shutdown handler, calling `next()` asynchronously when the Promise fulfills. If you do not call `next()`, the shutdown is aborted and the platform will continue running.
+
+**Cleanup** handlers run synchronously when it's determined that the process **will** end, after shutdown has been completed, in the event of an error or when using `process.exit`. Promises and timers are no longer supported and will never run at this point. The cleanup process can't be aborted.
