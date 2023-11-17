@@ -133,8 +133,8 @@ You can also emit any amount of Environment-specific events.
 
 From the example at the top, you should override the methods to the base class with their proper implementations:
 
-- `connect()` - Establish a connection or session in the remote service. Emit the `connect` event.
-- `disconnect()` - End a connection or session in the remote service. Emit the `disconnect` event.
+- `connect()` - Establish a connection or session in the remote service.
+- `disconnect()` - End a connection or session in the remote service.
 - `msg(targetid, msg, options)` - Deliver a message to the target User or Channel ID. Emit the `messageSent` event. The **options** object is environment-specific and optional.
 - `notice(targetid, msg, options)` - Deliver a notification to the target User or Channel ID. If not supported by the remote service, this should do the same thing as `msg`.
 - `idToDisplayName(id)` - Obtain a human-friendly display name for the given user ID.
