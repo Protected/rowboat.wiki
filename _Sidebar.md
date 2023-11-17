@@ -20,5 +20,5 @@
    > [[Multi-instanceable paradigm|Behavior creation#Multi-instanceable paradigm]]  
    > [[Initialization|Behavior creation#Initialization]]  
    > [[Datastores|Behavior creation#Datastores]]  
-   > [[HTTP requests|Behavior creation#HTTP requests]]
+   > [[HTTP requests|Behavior creation#HTTP requests]]  
    > [[Cleanup handlers|Behavior creation#Shutdown and Cleanup handlers]]
