@@ -14,7 +14,7 @@ export default class EnvMyEnvironment extends Environment {
     ]; }
     
     get defaults() { return {
-        //List of parameter default values
+        //Map of parameter default values
     }; }
     
     constructor(name) {
