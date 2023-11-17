@@ -16,7 +16,7 @@ export default class MyBehavior extends Behavior {
     ]; }
     
     get defaults() { return {
-        //List of parameter default values
+        //Map of parameter default values
     }; }
     
     get requiredEnvironments() { return {
