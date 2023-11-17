@@ -13,7 +13,7 @@
    > [[Shared modules|Environment creation#Shared modules]]  
    > [[Events|Environment creation#Events]]  
    > [[Methods to override|Environment creation#Methods to override]]  
-   > [[Cleanup handlers|Shutdown and Cleanup handlers]]
+   > [[Cleanup handlers|Environment creation#Shutdown and Cleanup handlers]]
 - [[Behavior creation]]
    > [[Parameters|Behavior creation#Parameters]]  
    > [[Dependencies|Behavior creation#Dependencies]]  
