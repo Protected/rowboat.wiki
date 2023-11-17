@@ -150,13 +150,97 @@ envProxy/beProxy will create a proxy for the Environment/Behavior with the given
 
 ## Multi-instanceable paradigm
 
+There are two ways to create a Behavior that manages multiple resources of the same type.
 
+By default, Behaviors are **single instanceable**. This means that even if you declare the Behavior in the config file with an instance name, Rowboat won't allow you to load more than one instance of it. Behaviors like this can still manage multiple resources internally using their own data structures to wrangle the different resources.
+
+Instead, you can choose to create a **multi instanceable** Behavior by overloading the `isMultiInstanceable()` getter:
+
+```js
+    get isMultiInstanceable() { return true; }
+```
+
+This will allow Rowboat to load multiple copies of the same Behavior, as long as a different name is assigned to each of them.
+
+Take this into account when designing your Behavior; for example, you must ensure that the instance name is used in data file names and in text commands, otherwise the multiple instances of the Behavior will conflict with each other.
 
 ## Initialization
 
+A Behavior is a blob of functionality that can do anything. As you can see from the example at the top, the only point of execution for Behaviors is the `initialize(opt)` function, which you should always override from the base `Behavior` class. You should use `initialize` to set up the Behavior, returning true if setup is successful or false if it's not. Auxiliary methods can be declared in the class itself, alongside `initialize`.
+
+The following is a list of things you may want to do in your `initialize` method. Depending on what the Behavior you're implementing is supposed to do, some or all of these suggestions may not apply.
+
+1. **Load data**: If your Behavior persists data to the hard drive, you'll need to load previously persisted data. You can use Rowboat's built in [[datastores|Behavior creation#Datastores]] for very basic data persistence, or you can import your own node.js solution if you need something like a database connection.
+
+2. **Cleanup handlers**: If your Behavior has ephemeral data (doesn't immediately save important data to the hard drive), or if it needs to log out of a service before Rowboat shuts down, or any number of other scenarios, it should register a [[shutdown or cleanup handler|Behavior creation#Shutdown and Cleanup handlers]] with the Core that can perform the necessary housekeeping before shutdown.
+
+3. **Add event listeners**: Obtain [[references to dependencies|Behavior creation#Accessing dependencies]] and use the **on** method to register [[event listeners|Environment creation#Events]] that react to messages from remote services or triggers from other behaviors. The callback will be passed the arguments that the event is `emit`ed with. For example:
+
+```js
+this.env("myEnvironment").on("connected", (env) => {
+    //Do things
+});
+```
+
+Rowboat events can be interrupted if you `return true` from a handler. If you do this, subsequent handlers for the same event will not be called. Declare higher priority Behaviors earlier (higher) in the behaviors list of the [[config file|Config files and parameters]] to prevent them from being interrupted by Behaviors declared further down.
+
+4. **Poll or connect to external services**: You may want to establish connections to external services that are not Environments, either using third party node.js libraries or using built in [[HTTP request|Behavior creation#HTTP requests]] methods.
+
+5. **Start timers/intervals**: If your Behavior needs to do something recurrently, you can use standard Javascript `setTimer` and `setInterval` here.
+
+6. **Register commands or other Behavior specific interactions**: Some Behaviors, like the [[Commands Behavior]], provide services for other Behaviors. For example, you might want to call `this.be("Commands").registerCommand(...)` to register text commands.
+
 ## Datastores
 
+Behaviors can persist data to the hard drive using datastores, which are a simple wrapper around JSON serialized objects. Initialize a datastore using a pattern like this:
+
+```js
+    #myData = {};
+
+    initialize(opt) {
+        if (!super.initialize(opt)) return false;
+
+        this.#myData = this.loadData();
+    }
+```
+
+By default, this.#myData is a regular object which can be used as a map. Use the .save() method to persist the object to the hard drive:
+
+```js
+    setColor(color) {
+        this.#myData.color = color;
+        this.#myData.save();
+    }
+```
+
+The object will be persisted to `data/BehaviorName.data.json`, where BehaviorName is the name of the Behavior in the config file. Both parts of this path can be changed: You can declare the parameter name `datafile` to let users change the filename, and the data path can be found in [[the paths section|Config files and parameters]].
+
+Multiple files can also be used by the same behavior if you manually set the filename on load:
+
+```js
+this.#anotherData = this.loadData(this.name + ".another.json", []);
+```
+
+The example above has been initialized as an empty array instead of as an object. The empty array will only be used if the file doesn't yet exist in the `data` path.
+
 ## HTTP requests
+
+Behaviors have some helper methods for performing HTTP requests, callable using this.METHOD(...) . These methods use the node.js native `http` and `https` packages (both protocols are supported).
+
+- `async urlget(url[, options][, encoding])` - Sends a GET request to the specified URL and returns a Promise that resolves with the full body of the response, or rejects with the object `{error, statusCode}`.
+- `async urlpost(url[, content][, options][, encoding])` - Similar to urlget, but using a POST request, which can contain a body.
+- `async jsonget(url[, options])` - The same as urlget, but deserializes an expected JSON response into a Javascript object.
+- `async jsonpost(url[, content][, options])` - The same as urlpost, but serializes the content as JSON before POSTing and deserializes the response into a Javascript object.
+
+The options for these methods can be:
+- buffer (true|false): Whether to concatenate the body using a Buffer instead of as a string.
+- returnFull (true|false): Instead of resolving with just the body of the response, resolves with `{body, cookies, statusCode}` (not usable with the json* methods).
+- Any http/https options (the object is passed directly to http/https).
+
+Additional helper methods are:
+
+- `async downloadget(url, localpath)` - Downloads the specified URL and stores it in a local path. Resolves with the local path.
+- `streamget(url, options[, extcallback])` - Streams the specified URL's response body into a [passthrough stream](https://nodejs.org/api/stream.html#class-streampassthrough), which is returned. Useful for piping into other functions that take data from streams. The options object is passed directly to http/https.
 
 ## Shutdown and Cleanup handlers
 
