@@ -10,11 +10,11 @@ node . --behaviorTypes [NAME]
 
 ## Core Behaviors
 
-### [[Users 📄|Users Behavior]] (and permission providers)
+### [[Users|Users Behavior]] (and permission providers)
 
 An internal user account system for Rowboat capable of associating each account with a username, Environment-specific identification masks, permissions and metadata. It can be used explicitly or implicitly when cross-platform user account support is required.
 
-### [[Commands 📄|Commands Behavior]]
+### [[Commands|Commands Behavior]]
 
 A system for registering callbacks for text chat-based commands. It has a built-in help system and alias support, and integrates with **Users** for permission-locking commands and providing account information to callbacks.
 
@@ -36,7 +36,7 @@ Bridges a multi-channel Discord server with a single IRC channel. This is a smar
 
 A straightforward bridge that can be used to connect any two Environments.
 
-### [[DictionaryGame 📄|DictionaryGame Behavior]]
+### [[DictionaryGame|DictionaryGame Behavior]]
 
 Implements a game that allows users to input dictionary entries and then randomly queries users on those entires against a timer. For assistance with language learning.
 
@@ -44,7 +44,7 @@ Implements a game that allows users to input dictionary entries and then randoml
 
 A `Commands` extension that lets users dynamically create custom chat commands for other others. Custom commands support randomized custom replies, argument substitution and statistics tracking (useful for polling).
 
-### [[EventLogger 📄|EventLogger Behavior]]
+### [[EventLogger|EventLogger Behavior]]
 
 Behavior for logging events that functions separately from the internal Logger. By default provides logging for Joins, Parts and Messages, but other Behaviors can use it for logging additional event types. [[Commands|Commands Behavior]] can use it for logging command usage as well.
 
@@ -58,7 +58,7 @@ Tracks RSS or Atom feeds and sends new entries as messages to an Environment. Su
 
 **Warning**: This Behavior can be resource intensive and slow down the node process.
 
-### [[SelfService 📄|SelfService Behavior]]
+### [[SelfService|SelfService Behavior]]
 
 A [[Users|Users Behavior]] add-on that lets users manually register their own accounts or link identities across multiple Environments. Adds the commands `!register`, `!link` and `!whoami`.
 
@@ -122,7 +122,7 @@ A `Time` add-on that assigns and unassigns roles to users based on their current
 
 Toggles user access to a text channel on and off depending on whether the user is connected to a certain voice channel, by manipulating the VIEW_CHANNEL permission directly for the user.
 
-### [[Grabber 📄|Grabber Behavior]] and [[SongRanking 📄|SongRanking Behavior]]
+### [[Grabber|Grabber Behavior]] and [[SongRanking|SongRanking Behavior]]
 
 The **Grabber** Behavior will monitor one or more channels in an Environment for music, cache that music and index it with its metadata. It's capable of scanning a channel's past message history, converting between mp3, pcm (wav) and flac, normalizing song volume, splitting chapters, cropping and more.
 
@@ -130,7 +130,7 @@ A `!song` command is provided for searching the index and manually setting or ad
 
 The **SongRanking** Behavior is an add-on to `Grabber` that allows users to add a personal score to songs in the index using `!song like` or by reacting to messages.
 
-### [[Radio 📄|Radio Behavior]]
+### [[Radio|Radio Behavior]]
 
 A `Grabber` add-on that will make Rowboat connect to a voice channel and play a music radio using songs listed in the index. Songs are selected automatically based on several criteria, including requests, past history/statistics, song length, `SongRanking` likes and dislikes (if present), etc.
 
@@ -138,7 +138,7 @@ Rowboat instance owners can deploy a webpage for browsing the Grabber library an
 
 ## VRChat API integrations
 
-### [[VRChat 📄|VRChat Behavior]]
+### [[VRChat|VRChat Behavior]]
 
 This Behavior authenticates with the VRChat backend (including support for 2FA through e-mail OTP) and is capable of polling endpoints and emitting websocket events for other Behaviors.
 
