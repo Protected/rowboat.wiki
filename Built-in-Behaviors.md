@@ -163,3 +163,4 @@ The following Behaviors used to exist in previous versions of Rowboat, but are c
 - **Alpha**: Wolfram Alpha integration.
 - **AOW**: PBEM Age of Wonders alerts provider.
 - **DiscordChannels**: Dynamic channel system for older versions of Discord.
+- **DynamicConfig**: Commands for editing the Rowboat v1 configuration file without restarting.
