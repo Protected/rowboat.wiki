@@ -93,7 +93,7 @@ If you don't separate the sources in the message with `{+}`, or provide multiple
 
 Once your song has been indexed, its index entry can always be uniquely referenced using its **hash**. Hashes have the format:
 
-`#STRING`, where STRING is a sequence of hexadecimal characters.
+`#STRING`, where STRING is a sequence of 32 hexadecimal characters.
 
 However, every command argument that can take a hash can also take a number of other types of song references:
 
