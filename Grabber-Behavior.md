@@ -52,7 +52,7 @@ Grabber is capable of extracting only a subset of the audio from the source or s
 
 - `<BEGINNING,END>` or `<BEGINNING>` or `<,END>`: Crop the source to the given beginning and end timestamps (if the beginning or the end are omited, the source's beginning/end will be used). The timestamps can be separately given in `hours:minutes:seconds`, `minutes:seconds` or just `seconds`.
 - `<C#>` where **#** is a positive integer: Crop a youtube source to the given **chapter number** (the source must have chapters).
-- `<TEXT>` where **TEXT** is any text: Crop a youtube source to the given **chapter name** (the source must have chapters). You must provide the exact name.
+- `<Chapter Name>`: Crop a youtube source to the given **Chapter Name** (the source must have chapters). You must provide the exact name.
 - `<ALL>`: Slice a youtube source with chapters into individual chapters and add them all to the index. The chapter name will be used as the song name and the chapter number will be used as the track number.
 - `<FILL>`: Like `<ALL>`, but preserves existing entries in an album and only adds to the index any missing tracks, based on album name and track number. Thus, for `<FILL>` to work properly, it's imperative that you provide an `{album: ...}`.
 
