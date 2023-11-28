@@ -40,7 +40,7 @@ In addition to `config.yaml`, parameters for Environments and Behaviors can be s
 
 It's recommended to use parameter files for setting parameters containing passwords, tokens and other credentials, so they can't be seen in the main configuration file and aren't accidentally leaked if the configuration file is shared.
 
-In the example above, one could create **discord.env.yaml**: 
+In the example above, one could create **mydiscord.env.yaml**: 
 
 ```yaml
 token: "..."
