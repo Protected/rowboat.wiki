@@ -1,4 +1,4 @@
-Rowboat's core doesn't natively do anything. Instead, it provides a number of number of built-in facilities intended to harmonize how different features work with each other and to make it easier for actual functionality to be implemented in self-contained submodules:
+Rowboat's core doesn't natively do anything. Instead, it provides a number of built-in facilities intended to harmonize how different features work with each other and to make it easier for actual functionality to be implemented in self-contained submodules:
 - **Environments**, which, when loaded, connect to an outside service of a certain type (found in the `environment` folder).
 - **Behaviors**, which, when loaded, tell it how to behave in response to events, commands, configuration parameters, etc (found in the `behavior` folder).
 
