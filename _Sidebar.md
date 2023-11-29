@@ -6,6 +6,12 @@
 
 [[Built-in Environments]]  
 [[Built-in Behaviors]]
+- [[Users|Users Behavior]]  
+- [[Commands|Commands Behavior]]  
+- [[EventLogger|EventLogger Behavior]]  
+- [[SelfService|SelfService Behavior]]  
+- [[Grabber|Grabber Behavior]]  
+- [[SongRanking|SongRanking Behavior]]  
 
 **Extending Rowboat**
 - [[Environment creation]]
