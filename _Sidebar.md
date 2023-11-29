@@ -13,6 +13,7 @@
 - [[SelfService|SelfService Behavior]]  
 - [[Grabber|Grabber Behavior]]  
 - [[SongRanking|SongRanking Behavior]]  
+- [[Radio|Radio Behavior]]  
 
 **Extending Rowboat**
 - [[Environment creation]]
